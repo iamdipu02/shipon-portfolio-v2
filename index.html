@@ -29,71 +29,132 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261218-mobile" />
+  <link rel="stylesheet" href="style.css?v=20261218-psy-glass" />
   <style id="layout-guard">
     *, *::before, *::after { box-sizing: border-box; }
     img, svg { display: block; max-width: 100%; }
-    .navbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .nav-links { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 22px; list-style: none; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(260px, 360px); gap: 48px; align-items: center; }
-    .hero-copy, .hero-visual, .nav-links, .nav-links li { min-width: 0; }
+    .hero-copy, .hero-visual { min-width: 0; }
     .hero-visual { width: 100%; max-width: 360px; justify-self: end; }
     .portrait-card, .portrait-inner { width: 100%; max-width: 360px; overflow: hidden; }
     .portrait-inner img { width: 100%; height: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: top center; filter: none; }
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { justify-self: start; }
-    }
-    @media (max-width: 768px) {
-      .nav-links { flex-direction: column; flex-wrap: wrap; }
+      .hero-visual { justify-self: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Subtle Atmospheric Background -->
+  <!-- Subtle Low-Opacity Psychology Atmospheric Background (Neurology, Counselling, Industrial, Forensic) -->
   <div class="bg-atmosphere" aria-hidden="true">
     <div class="radial-light radial-top"></div>
     <div class="radial-light radial-mid"></div>
-    <svg class="neural-bg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <path d="M-80 210 C 260 110, 520 390, 910 250 C 1180 155, 1340 240, 1540 160" stroke="#A5A5A5" stroke-opacity="0.08" stroke-width="1"/>
-      <path d="M-60 480 C 310 340, 610 610, 1020 430 C 1240 330, 1370 390, 1520 340" stroke="#A5A5A5" stroke-opacity="0.06" stroke-width="1"/>
-      <path d="M180 -40 C 240 260, 480 420, 420 940" stroke="#A5A5A5" stroke-opacity="0.05" stroke-width="1"/>
-      <path d="M1160 -20 C 1060 290, 940 520, 1210 920" stroke="#A5A5A5" stroke-opacity="0.05" stroke-width="1"/>
-      <circle cx="910" cy="250" r="2.2" fill="#D8D8D8" fill-opacity="0.22"/>
-      <circle cx="380" cy="195" r="1.8" fill="#D8D8D8" fill-opacity="0.18"/>
-      <circle cx="1020" cy="430" r="2.2" fill="#D8D8D8" fill-opacity="0.2"/>
-      <circle cx="520" cy="480" r="1.6" fill="#D8D8D8" fill-opacity="0.16"/>
-      <circle cx="1220" cy="220" r="1.5" fill="#D8D8D8" fill-opacity="0.16"/>
-      <circle cx="220" cy="560" r="1.8" fill="#D8D8D8" fill-opacity="0.14"/>
+    <svg class="psy-bg" viewBox="0 0 1440 960" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Neurology / Brain Contour (Low Opacity) -->
+      <g stroke="#D8D8D8" stroke-opacity="0.065" stroke-width="1.15" fill="none">
+        <path d="M1040 165 C985 110, 880 120, 845 190 C795 205, 775 268, 810 315 C785 365, 815 435, 875 445 C905 492, 985 495, 1025 455 C1075 485, 1148 455, 1165 395 C1215 365, 1222 292, 1180 245 C1192 188, 1140 140, 1075 155 Z"/>
+        <path d="M1015 150 C1002 230, 1012 330, 1025 455"/>
+        <path d="M865 245 C915 238, 955 262, 995 255"/>
+        <path d="M845 352 C902 342, 948 365, 1005 358"/>
+        <path d="M1045 252 C1095 240, 1138 265, 1175 256"/>
+        <path d="M1050 356 C1102 346, 1136 372, 1162 365"/>
+      </g>
+      <!-- Counselling / Dialogue Waves & Compass -->
+      <g stroke="#A5A5A5" stroke-opacity="0.055" stroke-width="1" fill="none">
+        <circle cx="220" cy="240" r="78"/>
+        <circle cx="220" cy="240" r="50" stroke-dasharray="4 6"/>
+        <path d="M165 240 Q220 195 275 240 Q220 285 165 240"/>
+      </g>
+      <!-- Industrial / Organizational Grid & Nodes -->
+      <g stroke="#A5A5A5" stroke-opacity="0.045" stroke-width="1" fill="none">
+        <rect x="145" y="640" width="140" height="90" rx="14"/>
+        <path d="M145 685 H285 M195 640 V730 M240 640 V730"/>
+        <circle cx="195" cy="685" r="3" fill="#D8D8D8" fill-opacity="0.12"/>
+        <circle cx="240" cy="685" r="3" fill="#D8D8D8" fill-opacity="0.12"/>
+      </g>
+      <!-- Forensic / Fingerprint Ridges & Crosshair -->
+      <g stroke="#D8D8D8" stroke-opacity="0.05" stroke-width="1" fill="none">
+        <path d="M1180 710 A42 54 0 0 1 1255 685"/>
+        <path d="M1170 725 A56 70 0 0 1 1272 688"/>
+        <path d="M1162 742 A70 86 0 0 1 1288 694"/>
+        <circle cx="1220" cy="725" r="4" stroke-opacity="0.12"/>
+      </g>
+      <!-- Synaptic Pathways -->
+      <path d="M-80 210 C 260 110, 520 390, 910 250 C 1180 155, 1340 240, 1540 160" stroke="#A5A5A5" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M-60 480 C 310 340, 610 610, 1020 430 C 1240 330, 1370 390, 1520 340" stroke="#A5A5A5" stroke-opacity="0.05" stroke-width="1"/>
+      <circle cx="910" cy="250" r="2" fill="#D8D8D8" fill-opacity="0.16"/>
+      <circle cx="1020" cy="430" r="2" fill="#D8D8D8" fill-opacity="0.14"/>
     </svg>
     <div class="particles">
       <span></span><span></span><span></span><span></span><span></span>
     </div>
   </div>
 
-  <!-- Floating Glassmorphism Navigation Bar (No Logo / No Monogram) -->
+  <!-- Top-Left Tap-to-Toggle Menu Bar + Liquid Glass Drawer -->
   <header class="navbar-wrapper">
     <nav class="navbar" aria-label="Primary navigation">
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-left">
+        <button class="menu-trigger" id="menuTrigger" type="button" aria-label="Open or close navigation menu" aria-expanded="false" aria-controls="glassDrawer">
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+          <span class="menu-label">Menu</span>
+        </button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+        <div class="desktop-quick-links" aria-label="Quick sections">
+          <a href="#home" class="active">Home</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
 
       <a href="assets/Shipon_Kumar_Kundu_CV.pdf" download="Shipon_Kumar_Kundu_CV.pdf" class="nav-cv-btn">
         Download CV
       </a>
     </nav>
+
+    <!-- Backdrop for tap-outside-to-close -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <!-- Liquid Glass Categorized Navigation Drawer -->
+    <aside class="glass-drawer" id="glassDrawer" aria-label="Categorized sections" hidden>
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Navigation Index</p>
+          <h2 class="drawer-title">Shipon Kumar Kundu</h2>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close navigation menu">✕</button>
+      </div>
+
+      <div class="drawer-criteria">
+        <div class="criteria-group">
+          <span class="criteria-label">01 · Profile &amp; Direction</span>
+          <a href="#home" class="drawer-link">Home &amp; Overview</a>
+          <a href="#about" class="drawer-link">About &amp; Background</a>
+        </div>
+
+        <div class="criteria-group">
+          <span class="criteria-label">02 · Psychology &amp; Inquiry</span>
+          <a href="#research" class="drawer-link">Research &amp; SPSS Methods</a>
+          <a href="#publications" class="drawer-link">Publications &amp; ICJR-II</a>
+        </div>
+
+        <div class="criteria-group">
+          <span class="criteria-label">03 · Systems &amp; Governance</span>
+          <a href="#projects" class="drawer-link">Neuro-Health &amp; Prototypes</a>
+          <a href="#leadership" class="drawer-link">Leadership &amp; DCPS</a>
+        </div>
+
+        <div class="criteria-group">
+          <span class="criteria-label">04 · Direct Reach</span>
+          <a href="#contact" class="drawer-link">Contact &amp; Supervision</a>
+        </div>
+      </div>
+    </aside>
   </header>
 
   <main>
@@ -469,30 +530,45 @@
   </footer>
 
   <script>
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
+    const menuTrigger = document.getElementById('menuTrigger');
+    const drawerClose = document.getElementById('drawerClose');
+    const glassDrawer = document.getElementById('glassDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
 
-    navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
+    function setDrawerState(open) {
+      glassDrawer.hidden = !open;
+      drawerBackdrop.hidden = !open;
+      glassDrawer.classList.toggle('open', open);
+      menuTrigger.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('drawer-open', open);
+    }
+
+    menuTrigger.addEventListener('click', () => {
+      const nextState = glassDrawer.hidden;
+      setDrawerState(nextState);
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+    drawerClose.addEventListener('click', () => setDrawerState(false));
+    drawerBackdrop.addEventListener('click', () => setDrawerState(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !glassDrawer.hidden) setDrawerState(false);
+    });
+
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => setDrawerState(false));
     });
 
     const sections = document.querySelectorAll('section[id]');
-    const navItems = document.querySelectorAll('.nav-links a');
+    const quickLinks = document.querySelectorAll('.desktop-quick-links a');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
 
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          navItems.forEach(item => {
-            item.classList.toggle('active', item.getAttribute('href') === `#${entry.target.id}`);
-          });
+          const targetHref = `#${entry.target.id}`;
+          quickLinks.forEach(item => item.classList.toggle('active', item.getAttribute('href') === targetHref));
+          drawerLinks.forEach(item => item.classList.toggle('active', item.getAttribute('href') === targetHref));
         }
       });
     }, { root: null, rootMargin: '-35% 0px -55% 0px', threshold: 0 });
