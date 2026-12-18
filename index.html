@@ -8,7 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261218-fix" />
+  <style id="layout-guard">
+    *, *::before, *::after { box-sizing: border-box; }
+    img, svg { display: block; max-width: 100%; }
+    .navbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-links { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 22px; list-style: none; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(260px, 360px); gap: 48px; align-items: center; }
+    .hero-copy, .hero-visual, .nav-links, .nav-links li { min-width: 0; }
+    .hero-visual { width: 100%; max-width: 360px; justify-self: end; }
+    .portrait-card, .portrait-inner { width: 100%; max-width: 360px; overflow: hidden; }
+    .portrait-inner img { width: 100%; height: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: top center; filter: none; }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { justify-self: start; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { flex-direction: column; flex-wrap: wrap; }
+    }
+  </style>
 </head>
 <body>
 
@@ -430,7 +448,6 @@
   </footer>
 
   <script>
-    // Mobile navigation toggle
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -446,15 +463,8 @@
       });
     });
 
-    // Active navigation indicator on scroll
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-links a');
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-35% 0px -55% 0px',
-      threshold: 0
-    };
 
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -464,11 +474,10 @@
           });
         }
       });
-    }, observerOptions);
+    }, { root: null, rootMargin: '-35% 0px -55% 0px', threshold: 0 });
 
     sections.forEach(section => navObserver.observe(section));
 
-    // Subtle entrance reveal animations
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -481,7 +490,6 @@
 
     revealEls.forEach(el => revealObserver.observe(el));
 
-    // Project filter tabs
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('#projectGrid .project-card');
 
